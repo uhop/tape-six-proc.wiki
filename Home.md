@@ -1,5 +1,5 @@
 <!-- markdownlint-disable-next-line first-line-heading -->
-tape-six-proc` is a helper for [tape-six](https://www.npmjs.com/package/tape-six)
+`tape-six-proc` is a helper for [tape-six](https://www.npmjs.com/package/tape-six)
 to run tests in separate processes.
 
 Please consult the [tape-six wiki](https://github.com/uhop/tape-six/wiki) for more information.
