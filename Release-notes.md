@@ -1,4 +1,4 @@
-# The current version: 0.12.x
+# The current version: 1.x
 
 * 1.0.2 *Fixed concurrency detection. Updated dependencies.*
 * 1.0.1 *Updated dependencies.*
