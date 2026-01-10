@@ -1,4 +1,5 @@
 <!-- markdownlint-disable-next-line first-line-heading -->
+
 The main utility of the package is `tape6-proc`.
 
 # Usage
@@ -21,9 +22,9 @@ and can be used the same way.
 
 Additionally it supports the following flags:
 
-* `--runFileArgs ARGS` &mdash; sets the arguments to pass to the test file.
-  * Shortcut: `-r ARGS`.
-  * This flag can be used multiple times.
+- `--runFileArgs ARGS` &mdash; sets the arguments to pass to the test file.
+  - Shortcut: `-r ARGS`.
+  - This flag can be used multiple times.
 
 This flag is used mostly with Deno to supply additional arguments to the test file.
 
