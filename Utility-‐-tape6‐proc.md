@@ -22,16 +22,22 @@ and can be used the same way.
 
 Additionally it supports the following flags:
 
-- `--runFileArgs ARGS` &mdash; sets the arguments to pass to the test file.
+- `--runFileArgs ARGS` &mdash; sets the arguments to pass to the interpreter running test files.
   - Shortcut: `-r ARGS`.
   - This flag can be used multiple times.
 
-This flag is used mostly with Deno to supply additional arguments to the test file.
+This flag is used mostly with Deno to supply additional arguments to the test file. On Deno and Bun these arguments will be preceded by the `run` command.
 
 For example, we want to add `-A` (`--allow-all` permissions) to run a test file:
 
 ```bash
 deno run -A `npx tape6-proc --self` --runFileArgs -A
+```
+
+We can use it multiple times to supply several arguments, e.g., fine grained permissions:
+
+```bash
+deno run -A `npx tape6-proc --self` -r --allow-read -r --allow-env
 ```
 
 # Implementation details
@@ -47,7 +53,7 @@ Example of `package.json`:
     "test": "tape6-proc --flags FO",
     "test:node": "tape6-proc --flags FO",
     "test:bun": "bun run `npx tape6-proc --self` --flags FO",
-    "test:deno": "deno run -A `npx tape6-proc --self` --flags FO --runFileArgs -A"
+    "test:deno": "deno run -A `npx tape6-proc --self` --flags FO -r -A"
   }
 }
 ```
