@@ -4,8 +4,7 @@ The main utility of the package is `tape6-proc`.
 
 # Usage
 
-Assuming that the tests are properly configured
-(see [Set-up tests](https://github.com/uhop/tape-six/wiki/Set-up-tests)),
+Assuming that the tests are properly configured (see [Set-up tests](https://github.com/uhop/tape-six/wiki/Set-up-tests)),
 it can be invoked without arguments:
 
 ```bash
@@ -17,8 +16,7 @@ and can be used the same way.
 
 # Configuring `tape6-proc`
 
-`tape6-proc` supports the same configuration as
-[tape6](https://github.com/uhop/tape-six/wiki/Utility-%E2%80%90-tape6).
+`tape6-proc` supports the same configuration as [tape6](https://github.com/uhop/tape-six/wiki/Utility-%E2%80%90-tape6).
 
 Additionally it supports the following flags:
 
@@ -26,7 +24,7 @@ Additionally it supports the following flags:
   - Shortcut: `-r ARGS`.
   - This flag can be used multiple times.
 
-This flag is used mostly with Deno to supply additional arguments to the test file. On Deno and Bun these arguments will be preceded by the `run` command.
+This flag is used mostly with Deno to supply additional arguments to the test file. On Deno and Bun these arguments will follow the `run` command.
 
 For example, we want to add `-A` (`--allow-all` permissions) to run a test file:
 
@@ -68,5 +66,4 @@ npm run test:deno
 
 ## Test environment
 
-All environments spawn child processes to run tests using
-[dollar-shell](https://www.npmjs.com/package/dollar-shell).
+All environments spawn child processes to run tests using [dollar-shell](https://www.npmjs.com/package/dollar-shell).
