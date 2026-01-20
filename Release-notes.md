@@ -1,9 +1,13 @@
 # The current version: 1.x
 
+- 1.1.2 _Fixed bug with Deno (spawned process can end before processing streams (stdout/stderr))._
 - 1.1.1 _Updated dependencies._
 - 1.1.0 _Added support for stdout/stderr and `tape-six` 1.3.4._
 - 1.0.2 _Fixed concurrency detection. Updated dependencies._
 - 1.0.1 _Updated dependencies._
 - 1.0.0 _The first official release._
+
+# The previous releases
+
 - 0.12.1 _Updated dependencies, which included fixes for Deno._
 - 0.12.0 _Initial release._
