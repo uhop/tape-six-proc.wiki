@@ -1,5 +1,6 @@
 # The current version: 1.x
 
+- 1.1.6 _Updated dependencies._
 - 1.1.5 _Updated dependencies._
 - 1.1.4 _Updated dependencies._
 - 1.1.3 _Updated dependencies._
