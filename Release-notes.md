@@ -1,5 +1,6 @@
 # The current version: 1.x
 
+- 1.2.1 _Synchronized the implementation with `tape-six` 1.5.1._
 - 1.2.0 _Updated dependencies and synchronized the implementation with `tape-six` 1.5.0._
 - 1.1.6 _Updated dependencies._
 - 1.1.5 _Updated dependencies._
