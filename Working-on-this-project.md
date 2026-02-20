@@ -7,17 +7,8 @@ git clone --recursive git@github.com:uhop/tape-six-proc.git
 cd tape-six-proc
 ```
 
-For older versions of `git`:
-
-```bash
-git clone git@github.com:uhop/tape-six-proc.git
-cd tape-six-proc
-git submodule update --init --recursive
-```
-
-Don't forget to install dependencies and run a build:
+Don't forget to install dependencies:
 
 ```bash
 npm install
-npm run build
 ```

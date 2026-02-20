@@ -18,4 +18,3 @@
 
 - 0.12.1 _Updated dependencies, which included fixes for Deno._
 - 0.12.0 _Initial release._
-- 1.1.3 _Updated dependencies._

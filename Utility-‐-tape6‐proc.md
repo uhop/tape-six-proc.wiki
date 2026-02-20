@@ -1,6 +1,6 @@
 <!-- markdownlint-disable-next-line first-line-heading -->
 
-The main utility of the package is `tape6-proc`.
+The main utility of the package is `tape6-proc`. It runs test files in separate processes and supports TypeScript natively without transpilation.
 
 # Usage
 
@@ -29,13 +29,13 @@ This flag is used mostly with Deno to supply additional arguments to the test fi
 For example, we want to add `-A` (`--allow-all` permissions) to run a test file:
 
 ```bash
-deno run -A `npx tape6-proc --self` --runFileArgs -A
+deno run -A `tape6-proc --self` --runFileArgs -A
 ```
 
 We can use it multiple times to supply several arguments, e.g., fine grained permissions:
 
 ```bash
-deno run -A `npx tape6-proc --self` -r --allow-read -r --allow-env
+deno run -A `tape6-proc --self` -r --allow-read -r --allow-env
 ```
 
 # Implementation details
@@ -50,8 +50,8 @@ Example of `package.json`:
   "scripts": {
     "test": "tape6-proc --flags FO",
     "test:node": "tape6-proc --flags FO",
-    "test:bun": "bun run `npx tape6-proc --self` --flags FO",
-    "test:deno": "deno run -A `npx tape6-proc --self` --flags FO -r -A"
+    "test:bun": "bun run `tape6-proc --self` --flags FO",
+    "test:deno": "deno run -A `tape6-proc --self` --flags FO -r -A"
   }
 }
 ```
