@@ -8,7 +8,7 @@ Assuming that the tests are properly configured (see [Set-up tests](https://gith
 it can be invoked without arguments:
 
 ```bash
-npx tape6-proc
+tape6-proc
 ```
 
 `tape6-proc` is modelled after [tape6](https://github.com/uhop/tape-six/wiki/Utility-%E2%80%90-tape6)
