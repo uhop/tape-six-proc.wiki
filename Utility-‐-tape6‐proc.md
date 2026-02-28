@@ -4,35 +4,35 @@ The main utility of the package is `tape6-proc`. It runs test files in separate 
 
 # Usage
 
-Assuming that the tests are properly configured (see [Set-up tests](https://github.com/uhop/tape-six/wiki/Set-up-tests)),
+With tests properly configured (see [Set-up tests](https://github.com/uhop/tape-six/wiki/Set-up-tests)),
 it can be invoked without arguments:
 
 ```bash
 tape6-proc
 ```
 
-`tape6-proc` is modelled after [tape6](https://github.com/uhop/tape-six/wiki/Utility-%E2%80%90-tape6)
-and can be used the same way.
+`tape6-proc` follows the same conventions as [tape6](https://github.com/uhop/tape-six/wiki/Utility-%E2%80%90-tape6)
+and accepts the same arguments.
 
 # Configuring `tape6-proc`
 
 `tape6-proc` supports the same configuration as [tape6](https://github.com/uhop/tape-six/wiki/Utility-%E2%80%90-tape6).
 
-Additionally it supports the following flags:
+Additionally, it supports the following options:
 
 - `--runFileArgs ARGS` &mdash; sets the arguments to pass to the interpreter running test files.
   - Shortcut: `-r ARGS`.
   - This flag can be used multiple times.
 
-This flag is used mostly with Deno to supply additional arguments to the test file. On Deno and Bun these arguments will follow the `run` command.
+This option is mainly used with Deno to pass permissions to spawned test files.
 
-For example, we want to add `-A` (`--allow-all` permissions) to run a test file:
+For example, to add `-A` (`--allow-all` permissions):
 
 ```bash
 deno run -A `tape6-proc --self` --runFileArgs -A
 ```
 
-We can use it multiple times to supply several arguments, e.g., fine grained permissions:
+Use it multiple times for fine-grained permissions:
 
 ```bash
 deno run -A `tape6-proc --self` -r --allow-read -r --allow-env
@@ -40,10 +40,8 @@ deno run -A `tape6-proc --self` -r --allow-read -r --allow-env
 
 # Implementation details
 
-Technically, `tape6-proc` is an executable command-line utility, which is set to be executed with
-the current Node. If you want to use it in different environments, you can use the `--self` flag:
-
-Example of `package.json`:
+By default, `tape6-proc` runs under Node. To use it with Bun or Deno, use the `--self` flag
+to get the script path:
 
 ```jsonc
 {
@@ -56,7 +54,7 @@ Example of `package.json`:
 }
 ```
 
-With scripts like above you can test your project in different environments:
+Then test in different environments:
 
 ```bash
 npm test
@@ -66,4 +64,4 @@ npm run test:deno
 
 ## Test environment
 
-All environments spawn child processes to run tests using [dollar-shell](https://www.npmjs.com/package/dollar-shell).
+All runtimes spawn child processes using [dollar-shell](https://www.npmjs.com/package/dollar-shell).

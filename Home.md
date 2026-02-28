@@ -7,7 +7,7 @@ and supports TypeScript natively without transpilation.
 The standard `tape6` runner uses worker threads. `tape6-proc` spawns each test file
 in its own subprocess instead, providing full process isolation.
 
-Please consult the [tape-six wiki](https://github.com/uhop/tape-six/wiki) for more information on writing tests and configuration.
+See the [tape-six wiki](https://github.com/uhop/tape-six/wiki) for details on writing tests and configuration.
 
 # How to use
 
@@ -19,8 +19,7 @@ Please consult the [tape-six wiki](https://github.com/uhop/tape-six/wiki) for mo
 # Available utilities
 
 Test files are directly executable with `node`, `deno`, or `bun`.
-[tape-six](https://www.npmjs.com/package/tape-six) helps to organize tests. This package
-provides a utility to run tests in isolated processes:
+This package provides a utility to run them in isolated processes:
 
 - [tape6-proc](./Utility-‐-tape6‐proc) &mdash; run tests in separate processes.
 
@@ -37,7 +36,6 @@ LLM-friendly documentation:
 
 The project is distributed under the 3-clause BSD license.
 
-Other pertinent information:
+Other pages:
 
 - [Release notes](./Release-notes).
-- [Working on this project](./Working-on-this-project).
