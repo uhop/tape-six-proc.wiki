@@ -23,8 +23,9 @@ Additionally, it supports the following options:
 - `--runFileArgs ARGS` &mdash; sets the arguments to pass to the interpreter running test files.
   - Shortcut: `-r ARGS`.
   - This flag can be used multiple times.
+- `--info` &mdash; prints runtime, reporter, parallelism, flags, and test files, then exits.
 
-This option is mainly used with Deno to pass permissions to spawned test files.
+The `--runFileArgs` option is mainly used with Deno to pass permissions to spawned test files.
 
 For example, to add `-A` (`--allow-all` permissions):
 
