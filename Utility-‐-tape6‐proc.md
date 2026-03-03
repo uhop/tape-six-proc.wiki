@@ -25,6 +25,10 @@ Additionally, it supports the following options:
   - This flag can be used multiple times.
 - `--info` &mdash; prints runtime, reporter, parallelism, flags, and test files, then exits.
 
+Options that take a value accept both `--flags FO` (space-separated) and `--flags=FO` (`=`-separated) forms.
+
+> **Note:** the `=` form does not support shell-style quoting of the value (e.g. `--flags="FO"` won't work as expected). Use the space-separated form when values need quoting: `--flags "FO"`.
+
 The `--runFileArgs` option is mainly used with Deno to pass permissions to spawned test files.
 
 For example, to add `-A` (`--allow-all` permissions):
