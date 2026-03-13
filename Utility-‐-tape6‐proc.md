@@ -24,6 +24,8 @@ Additionally, it supports the following options:
   - Shortcut: `-r ARGS`.
   - This flag can be used multiple times.
 - `--info` &mdash; prints runtime, reporter, parallelism, flags, and test files, then exits.
+- `--help` (`-h`) &mdash; show help message and exit.
+- `--version` (`-v`) &mdash; show version and exit.
 
 Options that take a value accept both `--flags FO` (space-separated) and `--flags=FO` (`=`-separated) forms.
 
