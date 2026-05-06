@@ -1,4 +1,12 @@
-<!-- markdownlint-disable-next-line first-line-heading -->
+# Dashboard
+
+[![Node.js CI][node-ci-img]][node-ci-url]
+[![NPM version][npm-img]][npm-url]
+
+[npm-img]: https://img.shields.io/npm/v/tape-six-proc.svg
+[npm-url]: https://npmjs.org/package/tape-six-proc
+[node-ci-img]: https://github.com/uhop/tape-six-proc/actions/workflows/tests.yml/badge.svg
+[node-ci-url]: https://github.com/uhop/tape-six-proc/actions/workflows/tests.yml
 
 `tape-six-proc` is a helper for [tape-six](https://www.npmjs.com/package/tape-six)
 to run tests in separate processes. It works with Node, Deno, and Bun,
