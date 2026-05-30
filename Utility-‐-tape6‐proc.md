@@ -45,6 +45,42 @@ Use it multiple times for fine-grained permissions:
 deno run -A `tape6-proc --self` -r --allow-read -r --allow-env
 ```
 
+# Stopping tests early
+
+`tape6-proc` talks to each test process over a control channel (the child's
+stdin), so it can stop a worker mid-run — not just stop launching new files.
+
+- **Fail once.** With the `O` flag (`--flags O`), the first failure stops the
+  run _and_ drains the test files still in flight. Each running test is
+  cancelled at its next assertion, its `t.signal` fires, and its cleanup hooks
+  (`finally` / `afterEach` / `afterAll`) run before the process exits.
+
+  ```bash
+  tape6-proc --flags FO
+  ```
+
+- **Per-worker time limit.** Set `TAPE6_WORKER_TIMEOUT` (milliseconds) to give
+  each worker a wall-clock budget. On expiry the worker is terminated the same
+  way a failure drains it. Disabled by default (`0`).
+
+  ```bash
+  TAPE6_WORKER_TIMEOUT=30000 tape6-proc --flags FO
+  ```
+
+- **Grace period before force-kill.** After asking a worker to stop, the runner
+  waits `TAPE6_GRACE_TIMEOUT` milliseconds (default `5000`) for it to drain and
+  exit, then force-kills it. Raise it if your cleanup hooks need longer (tearing
+  down servers, containers, temp dirs); a test that ignores its signal entirely
+  is force-killed once the grace period elapses.
+
+  ```bash
+  TAPE6_GRACE_TIMEOUT=15000 tape6-proc --flags FO
+  ```
+
+These behaviors require a `tape-six` version that ships the worker control
+channel; `tape6-proc` drives it but the cooperative drain runs inside the
+`tape-six` runtime.
+
 # Implementation details
 
 By default, `tape6-proc` runs under Node. To use it with Bun or Deno, use the `--self` flag
