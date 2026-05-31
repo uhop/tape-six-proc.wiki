@@ -1,5 +1,15 @@
 # Release notes
 
+## 1.3.0 — 2026-05-30
+
+Worker control channel — early test termination. A stdin control plane (runner → worker) that lets the runner stop a child process mid-run, complementing the existing stdout/stderr data plane (worker → reporter).
+
+- **Worker control channel.** Each test file is now spawned with `stdin: 'pipe'`. To stop a worker the parent writes a line-delimited `terminate` command and EOFs stdin; the child — the `tape-six` runtime, which opens the channel when `TAPE6_CONTROL` is set — drains a running test through `reporter.terminate()` (`t.signal` fires and cleanup hooks run) and then exits. This makes **`failOnce` (flag `O`) actually stop in-flight workers**, not just stop scheduling new files, and enables a **per-worker wall-clock deadline** via `TAPE6_WORKER_TIMEOUT` (default 0 = off). A child that won't drain within `TAPE6_GRACE_TIMEOUT` (default 5000 ms) is force-killed (`SIGTERM`); a premature exit with no top-level `end` is still surfaced as an error.
+- **Bun summary-flush race fixed for real.** Completion is now keyed off _reading_ the child's top-level `end` rather than racing the child's own exit — the child stays alive after `end` until the parent drives its exit through the control channel. Because the parent consumes `end` before tearing down the stdout pipe, the dropped-tail window that intermittently suppressed the Bun summary banner is gone (verified 8/8 runs). Supersedes the 1.2.8 workaround.
+- **Requires `tape-six` 1.10.0+.** The child-side listener lives in `tape-six` itself (`src/utils/control-channel.js`) because `tape-six-proc` spawns the test file directly with no wrapper — so there is no `tape-six-proc` code in the child, and the dependency floor moves `^1.9.0` → `^1.10.0`. The parent-side write path is runtime-agnostic: `dollar-shell` (`^1.1.14`) already exposes `worker.stdin` as a Web `WritableStream` uniformly across Node, Bun, and Deno.
+- **Verification.** Full suite green on Node / Bun / Deno (4 tests / 5 asserts); `js-check` (`tsc`) and `prettier` clean. Manual integration fixtures under `tests/manual/cc/` (not in the default test glob) exercise failOnce-drain, the worker-deadline kill, and crash paths.
+- **Dependency refresh.** `tape-six` `^1.9.0` → `^1.10.0`; `@types/node` `^25.6.0` → `^25.9.1`.
+
 ## 1.2.9 — 2026-05-03
 
 Tooling-and-CI bundle. No public API changes; the runtime behaviour of `tape6-proc` is unchanged from 1.2.8.
