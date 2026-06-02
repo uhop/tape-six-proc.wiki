@@ -1,5 +1,13 @@
 # Release notes
 
+## 1.3.1 — 2026-06-01
+
+Dependency-refresh patch. No `tape-six-proc` API or behaviour changes; the payload is raising the `tape-six` floor to a version that cures a Bun subprocess hang in proc-mode test runs.
+
+- **Bun proc-mode hang fixed (via `tape-six` 1.10.1).** Under Bun, a spawned worker that emitted its JSONL event stream through `console.log` hit a native-fd write path that bypasses `process.stdout` — silently dropping output and, under concurrency (≥16 workers), stalling the parent's stdout read entirely, so the runner never read the worker's top-level `end` and hung indefinitely. This was the hard hang the 1.3.0 control channel exposed (it converted the older silent false-pass into a deterministic hang). The cure lives in `tape-six` 1.10.1, whose reporters now write through `process.stdout.write` on Bun — `tape-six-proc` itself needs no code change. Node and Deno were never affected. Verified against `stream-json`'s full `test:proc:bun` suite (668 tests / 1,365 asserts): a deterministic 6/6 hang on `tape-six` 1.10.0 became a clean pass on 1.10.1.
+- **Dependency refresh.** `tape-six` `^1.10.0` → `^1.10.1` (the Bun reporter fix above; the floor is now the version that contains it); `dollar-shell` `^1.1.14` → `^1.2.1` (adds the `DSH_FORCE_NODE` escape hatch and the `dollar-shell/node` raw-Node-streams entry — neither changes behaviour on the default `Bun.spawn` write path `tape-six-proc` uses).
+- **Verification.** Full suite green on Node / Bun / Deno (4 tests / 5 asserts); `js-check` (`tsc`) and `prettier` clean. Downstream `stream-json` proc-mode suite confirmed the Bun fix end-to-end.
+
 ## 1.3.0 — 2026-05-30
 
 Worker control channel — early test termination. A stdin control plane (runner → worker) that lets the runner stop a child process mid-run, complementing the existing stdout/stderr data plane (worker → reporter).
