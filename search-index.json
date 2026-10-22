@@ -140,7 +140,7 @@
       "title": "Usage",
       "heading": "Test environment",
       "anchor": "test-environment",
-      "text": "All runtimes spawn child processes using dollar-shell."
+      "text": "All runtimes spawn child processes through node:childprocess, which Node, Bun, and Deno implement alike."
     }
   ]
 }

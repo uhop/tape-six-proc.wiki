@@ -108,4 +108,4 @@ npm run test:deno
 
 ## Test environment
 
-All runtimes spawn child processes using [dollar-shell](https://www.npmjs.com/package/dollar-shell).
+All runtimes spawn child processes through `node:child_process`, which Node, Bun, and Deno implement alike.
