@@ -61,7 +61,8 @@ stdin), so it can stop a worker mid-run — not just stop launching new files.
 
 - **Per-worker time limit.** Set `TAPE6_WORKER_TIMEOUT` (milliseconds) to give
   each worker a wall-clock budget. On expiry the worker is terminated the same
-  way a failure drains it. Disabled by default (`0`).
+  way a failure drains it. If it exits before its tests finish, the file fails
+  with `process has failed, timed out`. Disabled by default (`0`).
 
   ```bash
   TAPE6_WORKER_TIMEOUT=30000 tape6-proc --flags FO
