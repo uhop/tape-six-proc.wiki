@@ -12,7 +12,7 @@
       "title": "tape-six-proc",
       "heading": "tape-six-proc",
       "anchor": "tape-six-proc",
-      "text": "[![Node.js CI][node-ci-img]][node-ci-url] [![NPM version][npm-img]][npm-url] [npm-img]: https://img.shields.io/npm/v/tape-six-proc.svg [npm-url]: https://npmjs.org/package/tape-six-proc [node-ci-img]: https://github.com/uhop/tape-six-proc/actions/workflows/tests.yml/badge.svg [node-ci-url]: https://github.com/uhop/tape-six-proc/actions/workflows/tests.yml tape-six-proc is a helper for tape-six to run tests in separate processes. It works with Node, Deno, and Bun, and supports TypeScript natively without transpilation. The standard tape6 runner uses worker threads. tape6-proc spawns each test file in its own subprocess instead, providing full process isolation. See the tape-six wiki for details on writing tests and configuration."
+      "text": "[![Node.js CI][node-ci-img]][node-ci-url] [![NPM version][npm-img]][npm-url] [npm-img]: https://img.shields.io/npm/v/tape-six-proc.svg [npm-url]: https://npmjs.org/package/tape-six-proc [node-ci-img]: https://github.com/uhop/tape-six-proc/actions/workflows/tests.yml/badge.svg [node-ci-url]: https://github.com/uhop/tape-six-proc/actions/workflows/tests.yml Deprecated: tape6-proc ships with tape-six since 1.18.0, so this package is no longer needed. To move, remove tape-six-proc from your dependencies and update tape-six to ^1.18.0 in the same change. The tape6-proc command, its options, and your scripts stay the same, and 1.18.0 carries the exit-status fixes made here after 1.3.1. The documentation is now tape6-proc in the tape-six wiki. tape-six-proc is a helper for tape-six to run tests in separate processes. It works with Node, Deno, and Bun, and supports TypeScript natively without transpilation. The standard tape6 runner uses worker threads. tape6-proc spawns each test file in its own subprocess instead, providing full process isolation. See the tape-six wiki for details on writing tests and configuration."
     },
     {
       "id": 1,
@@ -100,7 +100,7 @@
       "title": "Usage",
       "heading": "Usage",
       "anchor": "",
-      "text": "The main utility of the package is tape6-proc. It runs test files in separate processes and supports TypeScript natively without transpilation."
+      "text": "Deprecated: tape6-proc ships with tape-six since 1.18.0. The current page is tape6-proc in the tape-six wiki. To move, remove tape-six-proc from your dependencies and update tape-six to ^1.18.0 in the same change; your scripts stay the same. The main utility of the package is tape6-proc. It runs test files in separate processes and supports TypeScript natively without transpilation."
     },
     {
       "id": 12,

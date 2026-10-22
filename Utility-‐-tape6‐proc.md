@@ -1,5 +1,7 @@
 <!-- markdownlint-disable-next-line first-line-heading -->
 
+> **Deprecated:** `tape6-proc` ships with [tape-six](https://www.npmjs.com/package/tape-six) since 1.18.0. The current page is [tape6-proc](https://github.com/uhop/tape-six/wiki/Utility-%E2%80%90-tape6-proc) in the tape-six wiki. To move, remove `tape-six-proc` from your dependencies and update `tape-six` to `^1.18.0` in the same change; your scripts stay the same.
+
 The main utility of the package is `tape6-proc`. It runs test files in separate processes and supports TypeScript natively without transpilation.
 
 # Usage
